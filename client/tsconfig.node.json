@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"ESNext","lib":["ES2022"],"moduleResolution":"bundler","allowImportingTsExtensions":true,"isolatedModules":true,"composite":true,"strict":true,"jsx":"preserve"},"include":["vite.config.ts"]}

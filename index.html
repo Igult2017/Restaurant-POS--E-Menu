@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dala Stop Over &mdash; Nairobi, Kenya</title>
+  <meta name="description" content="Modern Kenyan kitchen in Nairobi. Seasonal produce, open fire, and slow service." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dala: {
+              50: '#fdf4ec',
+              100: '#fbe7d6',
+              500: '#b45309',
+              600: '#92400e',
+              700: '#78350f',
+            },
+            stone: {
+              50: '#fafaf9',
+              100: '#f5f5f4',
+              900: '#1c1917',
+            },
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          aspectRatio: {
+            '298/409': '298 / 409',
+            '298/320': '298 / 320',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    @layer base {
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        @apply bg-stone-50 text-stone-900 antialiased;
+      }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 600ms ease, transform 600ms ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .underline-anim {
+      position: relative;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .underline-anim::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1px;
+      background: currentColor;
+      transition: width 300ms ease;
+    }
+    .underline-anim:hover::after {
+      width: 100%;
+    }
+
+    .pill {
+      @apply inline-block rounded-[100px] border border-dala-500 px-[10px] py-[3.5px] text-[12px] font-body text-dala-600 transition-all duration-500 cursor-pointer;
+    }
+    .pill:hover {
+      @apply bg-dala-600 text-white border-dala-600;
+    }
+
+    .img-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+    }
+
+    .blur-placeholder {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      filter: blur(20px);
+      opacity: 0.45;
+    }
+
+    .nav-link {
+      @apply text-stone-900 font-body text-sm transition-colors duration-200;
+    }
+    .nav-link:hover {
+      @apply text-dala-600;
+    }
+
+    .swiper-slide {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 767px) {
+      .hero-section {
+        height: 70vh;
+        min-height: 500px;
+      }
+    }
+    @media (min-width: 768px) {
+      .hero-section {
+        height: 85vh;
+        min-height: 650px;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-dala-100 selection:text-stone-900">
+
+  <!-- Header / Nav -->
+  <header class="fixed inset-x-0 top-0 z-50">
+    <div class="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-6 md:px-10 md:py-8">
+      <a href="#" class="flex items-center gap-2">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="text-dala-600">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" />
+          <path d="M2 17l10 5 10-5" />
+          <path d="M2 12l10 5 10-5" />
+        </svg>
+        <span class="font-display text-xl font-bold tracking-tight text-stone-900">Dala Stop Over</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-body">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#stories" class="nav-link">Stories</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <a href="#contact" class="hidden md:inline-flex items-center justify-center px-5 py-2.5 rounded-full border border-dala-500 text-dala-600 text-sm font-medium transition-all duration-300 hover:bg-dala-600 hover:text-white">
+        Reserve
+      </a>
+      <button class="md:hidden p-2" id="menu-toggle" aria-label="Open menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- Hero -->
+    <section id="home" class="hero-section relative overflow-hidden">
+      <div class="blur-placeholder bg-amber-200"></div>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=2070&auto=format&fit=crop" alt="Nyama choma over open fire" loading="eager" decoding="async" />
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-50/95 via-stone-50/60 to-transparent z-10"></div>
+      <div class="relative z-20 flex flex-col items-start justify-end px-6 md:px-10 pb-12 md:pb-20 h-full max-w-6xl mx-auto">
+        <span class="inline-block mb-4 px-4 py-1.5 rounded-full bg-dala-500/20 border border-dala-300 text-dala-600 text-[12px] font-medium tracking-wide uppercase">Nairobi &bull; Karen</span>
+        <h1 class="font-display text-5xl md:text-7xl font-bold text-stone-900 leading-tight mb-6 max-w-[60ch]">
+          Modern Kenyan kitchen.<br />
+          Open fire. Slow service.
+        </h1>
+        <p class="text-stone-600 text-lg md:text-xl max-w-[45ch] mb-8 leading-relaxed">
+          Seasonal produce from Kenyan farms, cooked over wood and charcoal, served without rush.
+        </p>
+        <a href="#menu" class="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white text-stone-900 font-medium text-base transition-all duration-300 hover:bg-dala-600 hover:text-white shadow-sm hover:shadow-md">
+          View the menu
+        </a>
+      </div>
+    </section>
+
+    <!-- Stories / Featured (core Baantepa design language) -->
+    <section id="stories" class="py-24 md:py-32 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-16 md:mb-20 gap-6">
+          <div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-900 tracking-tight">From the kitchen</h2>
+            <p class="mt-3 text-stone-600 text-sm leading-relaxed max-w-md">
+              Stories behind the plates &mdash; the farmers, the fire, and the seasons.
+            </p>
+          </div>
+          <a href="#stories" class="pill underline-anim">See all</a>
+        </div>
+
+        <!-- Swiper carousel container -->
+        <div class="relative">
+          <div class="swiper stories-swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide group">
+                <div class="relative h-full w-full aspect-[298/409] md:aspect-[298/409] overflow-hidden rounded-none bg-stone-200">
+                  <div class="blur-placeholder bg-amber-100"></div>
+                  <img class="img-cover" src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000&auto=format&fit=crop" alt="Nyama choma over open fire" loading="lazy" decoding="async" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent z-10"></div>
+                  <div class="absolute bottom-0 left-0 p-6 md:p-8 z-20 w-full">
+                    <span class="pill mb-3 block fade-up">Fire</span>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white leading-tight mb-2 fade-up" style="transition-delay: 80ms;">Nyama choma, done slow</h3>
+                    <a href="#" class="text-sm text-stone-300 underline-anim fade-up" style="transition-delay: 160ms;">Read more &rarr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide group">
+                <div class="relative h-full w-full aspect-[298/409] md:aspect-[298/409] overflow-hidden rounded-none bg-stone-200">
+                  <div class="blur-placeholder bg-green-100"></div>
+                  <img class="img-cover" src="https://images.unsplash.com/photo-1565299624946-b28f43a0ae38?q=80&w=1000&auto=format&fit=crop" alt="Grilled tilapia fish" loading="lazy" decoding="async" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent z-10"></div>
+                  <div class="absolute bottom-0 left-0 p-6 md:p-8 z-20 w-full">
+                    <span class="pill mb-3 block fade-up">Catch</span>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white leading-tight mb-2 fade-up" style="transition-delay: 80ms;">Lake Victoria tilapia</h3>
+                    <a href="#" class="text-sm text-stone-300 underline-anim fade-up" style="transition-delay: 160ms;">Read more &rarr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide group">
+                <div class="relative h-full w-full aspect-[298/409] md:aspect-[298/409] overflow-hidden rounded-none bg-stone-200">
+                  <div class="blur-placeholder bg-amber-200"></div>
+                  <img class="img-cover" src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1000&auto=format&fit=crop" alt="Ugali and sukuma wiki" loading="lazy" decoding="async" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent z-10"></div>
+                  <div class="absolute bottom-0 left-0 p-6 md:p-8 z-20 w-full">
+                    <span class="pill mb-3 block fade-up">Staple</span>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white leading-tight mb-2 fade-up" style="transition-delay: 80ms;">Ugali, reimagined</h3>
+                    <a href="#" class="text-sm text-stone-300 underline-anim fade-up" style="transition-delay: 160ms;">Read more &rarr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide group">
+                <div class="relative h-full w-full aspect-[298/409] md:aspect-[298/409] overflow-hidden rounded-none bg-stone-200">
+                  <div class="blur-placeholder bg-rose-100"></div>
+                  <img class="img-cover" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?q=80&w=1000&auto=format&fit=crop" alt="Kenyan coffee" loading="lazy" decoding="async" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent z-10"></div>
+                  <div class="absolute bottom-0 left-0 p-6 md:p-8 z-20 w-full">
+                    <span class="pill mb-3 block fade-up">Beverage</span>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white leading-tight mb-2 fade-up" style="transition-delay: 80ms;">Kenyan coffee, black</h3>
+                    <a href="#" class="text-sm text-stone-300 underline-anim fade-up" style="transition-delay: 160ms;">Read more &rarr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="swiper-slide group">
+                <div class="relative h-full w-full aspect-[298/409] md:aspect-[298/409] overflow-hidden rounded-none bg-stone-200">
+                  <div class="blur-placeholder bg-stone-200"></div>
+                  <img class="img-cover" src="https://images.unsplash.com/photo-1551218848-fe10-9d7798203f97?q=80&w=1000&auto=format&fit=crop" alt="Sukuma wiki greens" loading="lazy" decoding="async" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent z-10"></div>
+                  <div class="absolute bottom-0 left-0 p-6 md:p-8 z-20 w-full">
+                    <span class="pill mb-3 block fade-up">Garden</span>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-white leading-tight mb-2 fade-up" style="transition-delay: 80ms;">Sukuma wiki from the shamba</h3>
+                    <a href="#" class="text-sm text-stone-300 underline-anim fade-up" style="transition-delay: 160ms;">Read more &rarr;</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu -->
+    <section id="menu" class="py-24 md:py-32 bg-stone-50">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-16 md:mb-20 gap-6">
+          <div>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-900 tracking-tight">The menu</h2>
+            <p class="mt-3 text-stone-600 text-sm leading-relaxed max-w-md">
+              Changes with the season. Ask us what&rsquo;s on the fire tonight.
+            </p>
+          </div>
+          <a href="#" class="pill underline-anim">Full menu</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <article class="group">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-200 mb-4">
+              <div class="blur-placeholder bg-amber-100"></div>
+              <img class="img-cover" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=1000&auto=format&fit=crop" alt="Grilled tilapia" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="font-display text-xl font-bold text-stone-900 mb-1 group-hover:text-dala-600 transition-colors">Grilled tilapia</h3>
+            <p class="text-stone-600 text-sm mb-3">Lake Victoria tilapia, charred lemon, kachumbari.</p>
+            <span class="text-dala-600 font-medium text-sm">KES 1,450</span>
+          </article>
+
+          <article class="group">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-200 mb-4">
+              <div class="blur-placeholder bg-green-100"></div>
+              <img class="img-cover" src="https://images.unsplash.com/photo-1565299624946-b28f43a0ae38?q=80&w=1000&auto=format&fit=crop" alt="Nyama choma" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="font-display text-xl font-bold text-stone-900 mb-1 group-hover:text-dala-600 transition-colors">Nyama choma</h3>
+            <p class="text-stone-600 text-sm mb-3">Slow-roasted goat, ugali, kachumbari, pili pili.</p>
+            <span class="text-dala-600 font-medium text-sm">KES 1,850</span>
+          </article>
+
+          <article class="group">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-200 mb-4">
+              <div class="blur-placeholder bg-amber-100"></div>
+              <img class="img-cover" src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=1000&auto=format&fit=crop" alt="Sukuma wiki" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="font-display text-xl font-bold text-stone-900 mb-1 group-hover:text-dala-600 transition-colors">Sukuma wiki</h3>
+            <p class="text-stone-600 text-sm mb-3">Collard greens, onions, tomatoes, coconut oil.</p>
+            <span class="text-dala-600 font-medium text-sm">KES 650</span>
+          </article>
+
+          <article class="group">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-200 mb-4">
+              <div class="blur-placeholder bg-stone-200"></div>
+              <img class="img-cover" src="https://images.unsplash.com/photo-1585554718727-a43714165840?q=80&w=1000&auto=format&fit=crop" alt="Ugali" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="font-display text-xl font-bold text-stone-900 mb-1 group-hover:text-dala-600 transition-colors">Ugali &amp; sukuma</h3>
+            <p class="text-stone-600 text-sm mb-3">Maize meal porridge with sautéed greens.</p>
+            <span class="text-dala-600 font-medium text-sm">KES 450</span>
+          </article>
+
+          <article class="group">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-200 mb-4">
+              <div class="blur-placeholder bg-rose-100"></div>
+              <img class="img-cover" src="https://images.unsplash.com/photo-1544787219-7f49ccb49f26?q=80&w=1000&auto=format&fit=crop" alt="Mandazi" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="font-display text-xl font-bold text-stone-900 mb-1 group-hover:text-dala-600 transition-colors">Mandazi</h3>
+            <p class="text-stone-600 text-sm mb-3">Swahili coconut doughnuts, cardamom sugar.</p>
+            <span class="text-dala-600 font-medium text-sm">KES 350</span>
+          </article>
+
+          <article class="group">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone-200 mb-4">
+              <div class="blur-placeholder bg-amber-200"></div>
+              <img class="img-cover" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1000&auto=format&fit=crop" alt="Kenyan coffee" loading="lazy" decoding="async" />
+            </div>
+            <h3 class="font-display text-xl font-bold text-stone-900 mb-1 group-hover:text-dala-600 transition-colors">Kenyan coffee</h3>
+            <p class="text-stone-600 text-sm mb-3">Single-origin Murang&rsquo;a, black or with milk.</p>
+            <span class="text-dala-600 font-medium text-sm">KES 300</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 md:py-32 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-6 md:px-10">
+        <div class="grid md:grid-cols-2 gap-16 md:gap-24 items-center">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-stone-200 shadow-lg">
+            <div class="blur-placeholder bg-amber-100"></div>
+            <img class="img-cover" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1400&auto=format&fit=crop" alt="Dala Stop Over exterior" loading="lazy" decoding="async" />
+          </div>
+          <div>
+            <span class="pill mb-6 inline-block">Our story</span>
+            <h2 class="font-display text-3xl md:text-4xl font-bold text-stone-900 tracking-tight mb-6">A stop worth making</h2>
+            <p class="text-stone-600 text-base leading-relaxed mb-6">
+              Dala Stop Over sits on the edge of Nairobi, where the city meets the open land. We cook
+              over wood and charcoal, source from Kenyan shambas, and believe a meal should never be
+              rushed. Come for the fire. Stay for the conversation.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-stone-900 text-white text-sm font-medium transition-all duration-300 hover:bg-dala-600">
+                Make a reservation
+              </a>
+              <a href="#" class="inline-flex items-center justify-center px-6 py-3 rounded-full border border-stone-300 text-stone-900 text-sm font-medium transition-all duration-300 hover:bg-stone-100">
+                Our location
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 md:py-32 bg-stone-900 text-stone-100 relative overflow-hidden">
+      <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=2000&auto=format&fit=crop')] bg-cover bg-center opacity-15"></div>
+      <div class="relative z-10 max-w-5xl mx-auto px-6 md:px-10 text-center">
+        <span class="pill mb-6 inline-block border-dala-400 text-dala-300">Visit us</span>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-white tracking-tight mb-8">Dala Stop Over</h2>
+        <p class="text-stone-400 text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
+          Karen, Nairobi &bull; Open Tue&ndash;Sun, 12:00 &ndash; 22:00 &bull; Closed Mondays
+        </p>
+        <div class="flex flex-col sm:flex-row justify-center gap-6">
+          <a href="mailto:hello@dalastopover.co.ke" class="text-dala-400 text-sm font-medium underline-anim hover:text-white transition-colors">hello@dalastopover.co.ke</a>
+          <a href="tel:+254700000000" class="text-dala-400 text-sm font-medium underline-anim hover:text-white transition-colors">+254 700 000 000</a>
+          <a href="#" class="text-dala-400 text-sm font-medium underline-anim hover:text-white transition-colors">Reserve a table</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-200 bg-stone-50 py-12 md:py-16">
+    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-stone-500">
+      <div class="font-display text-base font-bold text-stone-900 tracking-tight">Dala Stop Over</div>
+      <div class="flex gap-6">
+        <a href="#" class="text-stone-500 hover:text-stone-900 transition-colors">Instagram</a>
+        <a href="#" class="text-stone-500 hover:text-stone-900 transition-colors">Twitter</a>
+        <a href="#" class="text-stone-500 hover:text-stone-900 transition-colors">TikTok</a>
+      </div>
+      <p class="text-stone-400">Nairobi, Kenya &bull; All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script>
+    // Intersection Observer for fade-up reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+    // Swiper for stories carousel
+    new Swiper('.stories-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 24,
+      centeredSlides: false,
+      loop: true,
+      pagination: { el: '.swiper-pagination', clickable: true },
+      navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+      breakpoints: {
+        768: { slidesPerView: 2, spaceBetween: 32 },
+        1024: { slidesPerView: 2, spaceBetween: 40 },
+      },
+      on: {
+        init: function () {
+          this.slides.forEach((slide) => {
+            slide.querySelectorAll('.fade-up').forEach((el) => el.classList.add('visible'));
+          });
+        },
+        slideChange: function () {
+          this.slides.forEach((slide, i) => {
+            const active = i === this.activeIndex;
+            slide.querySelectorAll('.fade-up').forEach((el) => {
+              if (active) el.classList.add('visible');
+              else el.classList.remove('visible');
+            });
+          });
+        },
+      },
+    });
+
+    // Mobile menu toggle
+    const btn = document.getElementById('menu-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        alert('Mobile menu &mdash; use the desktop nav links above.');
+      });
+    }
+  </script>
+</body>
+</html>

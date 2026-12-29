@@ -1,0 +1,45 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-stone-50 text-stone-900 antialiased;
+  }
+}
+
+@layer components {
+  .fade-up {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .pill {
+    @apply inline-block rounded-full border border-dala-500 px-3 py-1 text-xs font-body text-dala-600 transition-all duration-500 cursor-pointer;
+  }
+  .pill:hover {
+    @apply bg-dala-600 text-white border-dala-600;
+  }
+  .img-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .nav-link {
+    @apply text-stone-900 font-body text-sm transition-colors duration-200;
+  }
+  .nav-link:hover {
+    @apply text-dala-600;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
