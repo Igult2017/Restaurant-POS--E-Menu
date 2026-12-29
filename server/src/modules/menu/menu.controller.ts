@@ -11,11 +11,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { MenuService } from './menu.service';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { RolesGuard } from '@/common/guards/roles.guard';
-import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe';
-import { MenuItemSchema, ModifierSchema } from '@/common/validation/schemas';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { MenuItemSchema, ModifierSchema } from '../../common/validation/schemas';
 
 @Controller('menu')
 export class MenuController {
@@ -122,3 +122,4 @@ export class MenuController {
     return this.menu.deleteModifier(modifierId);
   }
 }
+

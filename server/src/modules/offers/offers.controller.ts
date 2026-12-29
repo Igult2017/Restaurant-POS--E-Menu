@@ -11,11 +11,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { OffersService } from './offers.service';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { RolesGuard } from '@/common/guards/roles.guard';
-import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe';
-import { CreateOfferSchema, UpdateOfferSchema } from '@/common/validation/schemas';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { CreateOfferSchema, UpdateOfferSchema } from '../../common/validation/schemas';
 
 @Controller('offers')
 export class OffersController {
@@ -67,3 +67,4 @@ export class OffersController {
     return this.offers.validateCode(code, amount ? parseFloat(amount) : 0);
   }
 }
+

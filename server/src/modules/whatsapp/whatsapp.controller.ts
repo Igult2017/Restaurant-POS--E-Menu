@@ -7,9 +7,9 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { WhatsAppService } from './whatsapp.service';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { RolesGuard } from '@/common/guards/roles.guard';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesGuard } from '../../common/guards/roles.guard';
 
 @Controller('whatsapp')
 export class WhatsAppController {
@@ -41,3 +41,4 @@ export class WhatsAppController {
     return this.whatsapp.handleWebhook(body);
   }
 }
+

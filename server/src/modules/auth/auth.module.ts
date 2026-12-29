@@ -12,12 +12,16 @@ import { jwtConfig } from '../../config/configuration';
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.registerAsync({
       imports: [ConfigModule],
-      useFactory: async (config: ConfigService) => ({
-        secret: config.get<string>('jwt.secret'),
-        signOptions: { expiresIn: config.get<string>('jwt.expiresIn') },
-      }),
+      useFactory: async (config: ConfigService) => {
+        const secret = config.get<string>('jwt.secret') || 'fallback-secret-key-for-dev';
+        return {
+          secretOrKey: secret,
+          signOptions: { expiresIn: config.get<string>('jwt.expiresIn') || '7d' },
+        };
+      },
       inject: [ConfigService],
     }),
+    ConfigModule,
   ],
   providers: [AuthService, JwtStrategy],
   controllers: [AuthController],

@@ -192,6 +192,21 @@ export class OrdersService {
       throw new NotFoundException('Order not found');
     }
 
+    const validTransitions: Record<string, string[]> = {
+      PENDING_PAYMENT: ['PAID', 'CANCELLED', 'VOIDED'],
+      PAID: ['COMPLETED', 'REFUNDED'],
+      COMPLETED: [],
+      CANCELLED: [],
+      VOIDED: [],
+      REFUNDED: [],
+    };
+
+    const currentStatus = order.status as string;
+    const allowed = validTransitions[currentStatus] || [];
+    if (!allowed.includes(status)) {
+      throw new BadRequestException(`Invalid status transition from ${currentStatus} to ${status}`);
+    }
+
     const updateData: any = { status };
     if (status === 'PAID') {
       updateData.paid_at = new Date();

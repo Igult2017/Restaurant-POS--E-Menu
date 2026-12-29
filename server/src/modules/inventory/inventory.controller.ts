@@ -8,11 +8,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { InventoryService } from './inventory.service';
-import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe';
-import { CreateIngredientSchema, UpdateStockSchema } from '@/common/validation/schemas';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { RolesGuard } from '@/common/guards/roles.guard';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { CreateIngredientSchema, UpdateStockSchema } from '../../common/validation/schemas';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesGuard } from '../../common/guards/roles.guard';
 
 @Controller('inventory')
 export class InventoryController {
@@ -47,3 +47,4 @@ export class InventoryController {
     return this.inventory.checkMenuAvailability();
   }
 }
+

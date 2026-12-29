@@ -1,7 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { InjectQueue } from '@nestjs/bullmq';
-import { Queue } from 'bullmq';
 import { db } from '../../db';
 import { whatsapp_campaigns, whatsapp_messages, customers } from '../../db/schema';
 import { eq, desc, and } from 'drizzle-orm';
@@ -10,16 +8,10 @@ import { eq, desc, and } from 'drizzle-orm';
 export class WhatsAppService {
   private readonly logger = new Logger(WhatsAppService.name);
 
-  constructor(
-    private config: ConfigService,
-    @InjectQueue('whatsapp') private whatsappQueue: Queue,
-  ) {}
+  constructor(private config: ConfigService) {}
 
   async queueMessage(to: string, message: string) {
-    return this.whatsappQueue.add('sendMessage', { to, message }, {
-      attempts: 3,
-      backoff: { type: 'exponential', delay: 1000 },
-    });
+    return this.sendMessage(to, message);
   }
 
   async sendMessage(to: string, message: string) {

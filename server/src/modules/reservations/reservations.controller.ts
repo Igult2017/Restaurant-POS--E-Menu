@@ -9,11 +9,11 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ReservationsService } from './reservations.service';
-import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe';
-import { CreateReservationSchema } from '@/common/validation/schemas';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { RolesGuard } from '@/common/guards/roles.guard';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { CreateReservationSchema } from '../../common/validation/schemas';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesGuard } from '../../common/guards/roles.guard';
 
 @Controller('reservations')
 export class ReservationsController {
@@ -71,3 +71,4 @@ export class ReservationsController {
     return this.reservations.updateReservationStatus(id, body.status);
   }
 }
+

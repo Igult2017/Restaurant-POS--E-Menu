@@ -10,11 +10,11 @@ import {
 } from '@nestjs/common';
 import { PaymentsService } from './payments.service';
 import { Response } from 'express';
-import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe';
-import { InitiatePaymentSchema } from '@/common/validation/schemas';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { RolesGuard } from '@/common/guards/roles.guard';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { InitiatePaymentSchema } from '../../common/validation/schemas';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesGuard } from '../../common/guards/roles.guard';
 import { Request } from 'express';
 
 @Controller('payments')
@@ -55,3 +55,4 @@ export class PaymentsController {
     return this.payments.recordCashPayment(orderId, body.amount);
   }
 }
+

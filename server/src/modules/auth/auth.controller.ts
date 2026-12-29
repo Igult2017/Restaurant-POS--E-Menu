@@ -9,13 +9,13 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { AuthService } from './auth.service';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Public } from '@/common/decorators/public.decorator';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Public } from '../../common/decorators/public.decorator';
 import { ConfigService } from '@nestjs/config';
-import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe';
-import { RegisterSchema, LoginSchema } from '@/common/validation/schemas';
-import { RolesGuard } from '@/common/guards/roles.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
+import { RegisterSchema, LoginSchema } from '../../common/validation/schemas';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
 import { createHash } from 'crypto';
 
 const COOKIE_OPTIONS = {
@@ -110,3 +110,4 @@ export class AuthController {
     return { ok: true };
   }
 }
+

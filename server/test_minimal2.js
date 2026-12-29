@@ -1,0 +1,1 @@
+const { NestFactory } = require('@nestjs/core'); const { AuthModule } = require('./dist/modules/auth/auth.module'); console.log('About to create'); NestFactory.create(AuthModule).then(app => { console.log('Created'); return app.listen(3002); }).then(() => console.log('Listening on 3002')).catch(err => console.error('Error:', err.message));

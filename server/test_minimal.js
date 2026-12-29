@@ -1,0 +1,1 @@
+const { NestFactory } = require('@nestjs/core'); class TestModule {} console.log('About to create'); NestFactory.create(TestModule).then(app => { console.log('Created'); return app.listen(3001); }).then(() => console.log('Listening on 3001')).catch(err => console.error('Error:', err.message));

@@ -40,6 +40,40 @@
   .nav-link:hover {
     @apply text-dala-600;
   }
+  .underline-anim {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .underline-anim::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0;
+    height: 1px;
+    background: currentColor;
+    transition: width 300ms ease;
+  }
+  .underline-anim:hover::after {
+    width: 100%;
+  }
+  .blur-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    filter: blur(20px);
+    opacity: 0.45;
+  }
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+  }
 }
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');

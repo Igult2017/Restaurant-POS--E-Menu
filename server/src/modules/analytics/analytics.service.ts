@@ -67,11 +67,13 @@ export class AnalyticsService {
       conditions.push(lt(orders.created_at, new Date(date.getTime() + 24 * 60 * 60000)));
     }
 
+    const hour = sql<number>`EXTRACT(HOUR FROM ${orders.created_at})`;
+
     return db.select({
-      channel: orders.channel,
+      hour,
       total_net_kes: sum(orders.net_kes).mapWith(Number),
       order_count: count().mapWith(Number),
-    }).from(orders).where(and(...conditions)).groupBy(orders.channel);
+    }).from(orders).where(and(...conditions)).groupBy(hour).orderBy(hour);
   }
 
   async getShiftReport(shiftId: string) {
@@ -168,7 +170,7 @@ export class AnalyticsService {
       const [result] = await db.select({
         gross_kes: sum(orders.gross_kes),
         discounts_kes: sum(orders.discount_kes),
-        refunds_kes: sum(orders.discount_kes),
+        refunds_kes: sql`0`,
         net_kes: sum(orders.net_kes),
         orders_count: count(),
         avg_ticket_kes: avg(orders.net_kes),

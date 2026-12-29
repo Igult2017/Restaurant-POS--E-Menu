@@ -107,7 +107,7 @@ export default function Layout({ children, isAuthenticated, logout }: LayoutProp
             </a>
           </div>
           <p className="text-stone-400">
-            Nairobi, Kenya &bull; All rights reserved.
+            Kisumu, Kenya &bull; All rights reserved.
           </p>
         </div>
       </footer>

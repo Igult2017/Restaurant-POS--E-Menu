@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import { Menu, X } from 'lucide-react';
 
 const stories = [
   {
@@ -86,6 +87,7 @@ const menuItems = [
 
 export default function Home() {
   const [visibleItems, setVisibleItems] = useState<Set<number>>(new Set());
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -105,6 +107,70 @@ export default function Home() {
 
   return (
     <div className="relative">
+      <header className="fixed inset-x-0 top-0 z-50">
+        <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-6 md:px-10 md:py-8">
+          <NavLink
+            to="/"
+            className="flex items-center gap-2"
+            end
+          >
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="text-dala-600"
+            >
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+            <span className="font-display text-xl font-bold tracking-tight text-stone-900">
+              Dala Stop Over
+            </span>
+          </NavLink>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm font-body">
+            <NavLink to="/" className={({ isActive }) => `nav-link ${isActive ? 'text-dala-600' : ''}`} end>
+              Home
+            </NavLink>
+            <NavLink to="/menu" className={({ isActive }) => `nav-link ${isActive ? 'text-dala-600' : ''}`}>
+              Menu
+            </NavLink>
+            <NavLink to="/reservations" className={({ isActive }) => `nav-link ${isActive ? 'text-dala-600' : ''}`}>
+              Reservations
+            </NavLink>
+          </nav>
+
+          <div className="hidden md:flex items-center gap-4">
+            <a
+              href="/reservations"
+              className="px-5 py-2.5 rounded-full border border-dala-500 text-dala-600 text-sm font-medium transition-all duration-300 hover:bg-dala-600 hover:text-white"
+            >
+              Reserve
+            </a>
+            <a
+              href="/login"
+              className="px-5 py-2.5 rounded-full bg-stone-900 text-white text-sm font-medium transition-all duration-300 hover:bg-dala-600"
+            >
+              Sign in
+            </a>
+          </div>
+
+          <button
+            className="md:hidden p-2"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Open menu"
+          >
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </header>
+
       <section id="home" className="relative overflow-hidden" style={{ minHeight: '70vh', minWidth: '500px' }}>
         <div className="absolute inset-0 bg-amber-200 blur-[20px] opacity-45" />
         <img
@@ -117,7 +183,7 @@ export default function Home() {
         <div className="absolute inset-0 bg-gradient-to-t from-stone-50/95 via-stone-50/60 to-transparent z-10" />
         <div className="relative z-20 flex flex-col items-start justify-end px-6 md:px-10 pb-12 md:pb-20 h-full max-w-6xl mx-auto">
           <span className="inline-block mb-4 px-4 py-1.5 rounded-full bg-dala-500/20 border border-dala-300 text-dala-600 text-[12px] font-medium tracking-wide uppercase">
-            Nairobi • Karen
+            Kisumu • Kisumu
           </span>
           <h1 className="font-display text-5xl md:text-7xl font-bold text-stone-900 leading-tight mb-6 max-w-[60ch]">
             Modern Kenyan kitchen.<br />
@@ -126,12 +192,20 @@ export default function Home() {
           <p className="text-stone-600 text-lg md:text-xl max-w-[45ch] mb-8 leading-relaxed">
             Seasonal produce from Kenyan farms, cooked over wood and charcoal, served without rush.
           </p>
-          <NavLink
-            to="/menu"
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-white text-stone-900 font-medium text-base transition-all duration-300 hover:bg-dala-600 hover:text-white shadow-sm hover:shadow-md"
-          >
-            View the menu
-          </NavLink>
+          <div className="flex items-center gap-4 mb-8">
+            <NavLink
+              to="/login"
+              className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-stone-300 text-stone-900 text-sm font-medium transition-all duration-300 hover:bg-stone-100"
+            >
+              Sign in
+            </NavLink>
+            <NavLink
+              to="/menu"
+              className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-white text-stone-900 font-medium text-base transition-all duration-300 hover:bg-dala-600 hover:text-white shadow-sm hover:shadow-md"
+            >
+              View the menu
+            </NavLink>
+          </div>
         </div>
       </section>
 
@@ -151,7 +225,7 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="relative">
+    <div className="relative pt-20">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {stories.map((story) => (
                 <div
@@ -272,7 +346,7 @@ export default function Home() {
             Dala Stop Over
           </h2>
           <p className="text-stone-400 text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
-            Karen, Nairobi • Open Tue–Sun, 12:00 – 22:00 • Closed Mondays
+            Kisumu • Open Tue–Sun, 12:00 – 22:00 • Closed Mondays
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-6">
             <a

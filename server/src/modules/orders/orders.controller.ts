@@ -11,14 +11,14 @@ import {
 } from '@nestjs/common';
 import { Request } from 'express';
 import { OrdersService } from './orders.service';
-import { JwtAuthGuard } from '@/common/guards/jwt-auth.guard';
-import { Roles } from '@/common/decorators/roles.decorator';
-import { RolesGuard } from '@/common/guards/roles.guard';
-import { ZodValidationPipe } from '@/common/pipes/zod-validation.pipe';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { Roles } from '../../common/decorators/roles.decorator';
+import { RolesGuard } from '../../common/guards/roles.guard';
+import { ZodValidationPipe } from '../../common/pipes/zod-validation.pipe';
 import {
   CreateOrderSchema,
   UpdateOrderStatusSchema,
-} from '@/common/validation/schemas';
+} from '../../common/validation/schemas';
 
 @Controller('orders')
 export class OrdersController {
@@ -99,3 +99,4 @@ export class OrdersController {
     return this.orders.voidOrderItem(orderId, itemId, body.reason, userId);
   }
 }
+

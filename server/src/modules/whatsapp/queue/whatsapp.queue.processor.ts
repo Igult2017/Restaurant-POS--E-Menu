@@ -1,13 +1,20 @@
 import { Processor } from '@nestjs/bullmq';
 import { Job } from 'bullmq';
+import { WorkerHost } from '@nestjs/bullmq';
 import { Logger } from '@nestjs/common';
 import { WhatsAppService } from '../whatsapp.service';
 
 @Processor('whatsapp')
-export class WhatsAppQueueProcessor {
+export class WhatsAppQueueProcessor extends WorkerHost {
   private readonly logger = new Logger(WhatsAppQueueProcessor.name);
 
-  constructor(private whatsappService: WhatsAppService) {}
+  constructor(private whatsappService: WhatsAppService) {
+    super();
+  }
+
+  async process(job: Job<{ to: string; message: string }>) {
+    return this.sendMessage(job);
+  }
 
   async sendMessage(job: Job<{ to: string; message: string }>) {
     const { to, message } = job.data;
