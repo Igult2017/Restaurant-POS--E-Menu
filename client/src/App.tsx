@@ -14,6 +14,7 @@ import AdminKDS from './pages/admin/KDS';
 import AdminShifts from './pages/admin/Shifts';
 import AdminOffers from './pages/admin/Offers';
 import AdminInventory from './pages/admin/Inventory';
+import AdminAI from './pages/admin/AI';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import Layout from './components/layout/Layout';
@@ -117,6 +118,7 @@ function App() {
             <Route path="admin/shifts" element={<AdminRoute element={<AdminShifts />} allowedRoles={['ADMIN', 'MANAGER']} />} />
             <Route path="admin/offers" element={<AdminRoute element={<AdminOffers />} allowedRoles={['ADMIN', 'MANAGER']} />} />
             <Route path="admin/inventory" element={<AdminRoute element={<AdminInventory />} allowedRoles={['ADMIN', 'MANAGER']} />} />
+            <Route path="admin/ai" element={<AdminRoute element={<AdminAI />} allowedRoles={['ADMIN', 'MANAGER']} />} />
           </Route>
         </Routes>
       </div>

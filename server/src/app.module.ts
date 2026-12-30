@@ -14,6 +14,7 @@ import { WhatsAppModule } from './modules/whatsapp/whatsapp.module';
 import { InventoryModule } from './modules/inventory/inventory.module';
 import { OffersModule } from './modules/offers/offers.module';
 import { CustomersModule } from './modules/customers/customers.module';
+// import { AIModule } from './modules/ai/ai.module';
 
 @Module({
   imports: [
@@ -28,7 +29,7 @@ import { CustomersModule } from './modules/customers/customers.module';
       },
     ]),
     ServeStaticModule.forRoot({
-      rootPath: join(__dirname, '..', '..'),
+      rootPath: join(__dirname, '..', '..', 'client', 'dist'),
       exclude: ['/api*'],
     }),
     AuthModule,

@@ -25,14 +25,9 @@ export default {
         display: ['"Cormorant Garamond"', 'serif'],
         body: ['Inter', 'sans-serif'],
       },
-      animation: {
-        'fade-up': 'fadeUp 0.6s ease forwards',
-      },
-      keyframes: {
-        fadeUp: {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
+      aspectRatio: {
+        '298/409': '298 / 409',
+        '298/320': '298 / 320',
       },
     },
   },

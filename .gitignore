@@ -2,6 +2,10 @@
 node_modules/
 dist/
 build/
+
+# Compiled JavaScript (TypeScript source of record)
+server/src/**/*.js
+client/src/**/*.js
 .env
 .env.local
 .env.*.local
